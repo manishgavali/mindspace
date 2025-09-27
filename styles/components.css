@@ -1,0 +1,45 @@
+.timer-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin-bottom: 40px;
+}
+
+.time-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--color-text);
+    user-select: none;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring__circle-bg {
+    stroke: rgba(255, 255, 255, 0.15);
+}
+
+.progress-ring__circle-progress {
+    /* Base style for the moving line */
+    stroke-dasharray: 879.64; /* Circumference of r=140 */
+    stroke-dashoffset: 879.64;
+    stroke-linecap: round;
+    /* Advanced: Transition only the stroke color smoothly */
+    transition: stroke-dashoffset 0.9s linear, stroke 0.8s var(--timing-fn);
+}
+
+/* Dynamic State Styling */
+.progress-ring.session-work .progress-ring__circle-progress {
+    stroke: var(--color-primary-work);
+}
+
+.progress-ring.session-short-break .progress-ring__circle-progress,
+.progress-ring.session-long-break .progress-ring__circle-progress {
+    stroke: var(--color-primary-break);
+}

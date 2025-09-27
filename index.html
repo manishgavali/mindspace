@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindSpace - Advanced Minimalist Timer</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+
+    <main class="mindspace-app">
+        <header>
+            <h1>MindSpace</h1>
+            <button id="settings-btn" aria-label="Open settings">⚙️</button>
+        </header>
+
+        <div class="session-selector" id="session-selector">
+            <button data-session="work" class="active">Work</button>
+            <button data-session="short-break">Short Break</button>
+            <button data-session="long-break">Long Break</button>
+        </div>
+
+        <div class="timer-container">
+            <svg class="progress-ring" viewBox="0 0 300 300">
+                <circle class="progress-ring__circle-bg" stroke-width="8" fill="transparent" r="140" cx="150" cy="150"></circle>
+                <circle class="progress-ring__circle-progress" stroke-width="12" fill="transparent" r="140" cx="150" cy="150" style="stroke-dasharray: 879.64; stroke-dashoffset: 879.64;"></circle>
+            </svg>
+            <div id="time-display" class="time-display">25:00</div>
+        </div>
+        
+        <div class="controls">
+            <button id="start-pause-btn" class="control-button primary-btn">Start</button>
+            <button id="reset-btn" class="control-button secondary-btn">Reset</button>
+        </div>
+
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Timer Settings</h2>
+                <div class="setting-group">
+                    <label for="work-duration">Work (min):</label>
+                    <input type="number" id="work-duration" min="1" max="60" value="25">
+                </div>
+                <div class="setting-group">
+                    <label for="break-duration">Short Break (min):</label>
+                    <input type="number" id="break-duration" min="1" max="30" value="5">
+                </div>
+                <div class="setting-group">
+                    <label for="long-break-duration">Long Break (min):</label>
+                    <input type="number" id="long-break-duration" min="5" max="60" value="15">
+                </div>
+                <div class="setting-group">
+                    <label for="ambient-select">Ambient Sound:</label>
+                    <select id="ambient-select">
+                        <option value="none">None</option>
+                        <option value="rain">Rain (Focus)</option>
+                        <option value="white-noise">White Noise (Calm)</option>
+                    </select>
+                </div>
+                <button id="save-settings-btn" class="primary-btn">Save</button>
+                <button id="close-settings-btn" class="secondary-btn">Close</button>
+            </div>
+        </div>
+        
+        <div class="hidden-audio">
+            <audio id="audio-rain" src="assets/sounds/rain.mp3" loop preload="auto"></audio>
+            <audio id="audio-white-noise" src="assets/sounds/white-noise.mp3" loop preload="auto"></audio>
+            <audio id="audio-alarm" src="assets/sounds/alarm.mp3" preload="auto"></audio>
+        </div>
+    </main>
+
+    <script src="scripts/audio.js"></script>
+    <script src="scripts/timer.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
